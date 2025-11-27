@@ -30,6 +30,7 @@
 
 #include <atltrace.h>
 
+#include "CkGlobalW.h"
 #include "CkSocketW.h"
 #include "CkByteData.h"
 #include "CkJsonObjectW.h"

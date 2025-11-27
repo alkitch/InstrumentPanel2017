@@ -346,7 +346,7 @@ HRESULT CTurnAndSlip::PreRender(CInstrumentPanelContext* pContext)
 HRESULT CTurnAndSlip::Render(CInstrumentPanelContext* pContext)
 {
 	float slipPosition = 86.0f*m_instrumentScale;
-	D2D1::Matrix3x2F translationMatrixSlip = D2D1::Matrix3x2F::Translation(m_xPosition + m_slipvalue, (m_yPosition + slipPosition) - (fabs(m_slipvalue) / 18.0f));
+	D2D1::Matrix3x2F translationMatrixSlip = D2D1::Matrix3x2F::Translation(m_xPosition + m_slipvalue, (m_yPosition + slipPosition) - (((float)fabs(m_slipvalue) / 18.0f)));
 	pContext->m_pDeviceContext->SetTransform(translationMatrixSlip);
 	pContext->m_pDeviceContext->FillGeometry(m_pSlipBall, m_pInstrumentCaseBrush);
 

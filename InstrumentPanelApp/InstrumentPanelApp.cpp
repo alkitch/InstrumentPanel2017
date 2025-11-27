@@ -377,6 +377,14 @@ BOOL InitInstance(HINSTANCE hInstance, int nCmdShow)
 
 bool InitialiseContext()
 {
+	CkGlobalW glob;
+	bool success;
+	success = glob.UnlockBundle(L"PSYTEC.CB1102026_G2cDnQz7oHpe"); // L"PSYTEC.CB40717_KrvC5VzKoLml");
+	if (success != true) {
+		//std::cout << socket.lastErrorText() << "\r\n";
+		return false;
+	}
+
 	if (bDesigntime == false) {
 		ZeroMemory(&g_pSim_Data, sizeof(FSX_SIM_DATA));
 		g_pSim_Data.oiltemp = 491.67f;  //O degrees in Rankine
@@ -608,13 +616,6 @@ unsigned int __stdcall Reader(void* context)
 	FSX_CLIENT_CONTEXT* pContext = (FSX_CLIENT_CONTEXT*)context;
 
 	CkSocketW socket;
-	bool success;
-	success = socket.UnlockComponent(L"PSYTEC.CB40717_KrvC5VzKoLml");
-	if (success != true) {
-		//std::cout << socket.lastErrorText() << "\r\n";
-		return 0;
-	}
-
 	bool ssl = false;
 	int maxWaitMillisec = 2000; //Reduced to improve catch up time when running and FSX restarts.
 
